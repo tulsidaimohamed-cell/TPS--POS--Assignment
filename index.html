@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>POS System</title>
+</head>
+<body>
+
+<h2>Point of Sale System</h2>
+
+<label>Item:</label>
+<select id="item">
+  <option value="001" data-price="5">Pen - $5</option>
+  <option value="002" data-price="10">Notebook - $10</option>
+  <option value="003" data-price="20">Bag - $20</option>
+</select>
+
+<br><br>
+
+<label>Quantity:</label>
+<input type="number" id="qty" value="1">
+
+<br><br>
+
+<label>Staff Name:</label>
+<input type="text" id="staff">
+
+<br><br>
+
+<button onclick="submitTransaction()">Submit</button>
+
+<script>
+function submitTransaction() {
+  let item = document.getElementById("item");
+  let qty = document.getElementById("qty").value;
+  let staff = document.getElementById("staff").value;
+
+  let price = item.options[item.selectedIndex].dataset.price;
+  let total = qty * price;
+
+  fetch("https://docs.google.com/spreadsheets/d/1ivvCckS8ZFvdxcpmX5PgLwctFKRUl8XdqjTcRI_wJbo/edit?gid=0#gid=0", {
+    method: "POST",
+    body: JSON.stringify({
+      time: new Date().toLocaleTimeString(),
+      itemCode: item.value,
+      itemName: item.options[item.selectedIndex].text,
+      quantity: qty,
+      unitPrice: price,
+      totalPrice: total,
+      staffName: staff
+    })
+  });
+
+  alert("Transaction Saved!");
+}
+</script>
+
+</body>
+</html>
